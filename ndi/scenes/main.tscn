@@ -1,18 +1,110 @@
 [gd_scene format=3 uid="uid://cjd35xdwdp687"]
 
 [ext_resource type="PackedScene" uid="uid://c3ax4ed0fb1ge" path="res://scenes/perso.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://c2pm0e3drgmtq" path="res://scripts/popup.gd" id="2_0wfyh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(3398, 135)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(207, 323)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o5qli"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
 [node name="Main" type="Node2D" unique_id=2085662242]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1590050624]
-position = Vector2(0, 625)
+position = Vector2(-8, 638)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1851912143]
 position = Vector2(1689, 57.5)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="CharacterBody2D" parent="StaticBody2D" unique_id=1065162934 instance=ExtResource("1_o5qli")]
-position = Vector2(94, -165)
+[node name="reseau" type="Area2D" parent="." unique_id=1842337132]
+position = Vector2(695, 301)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="reseau" unique_id=1075811749]
+position = Vector2(93.5, 151.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Sprite2D" type="Sprite2D" parent="reseau" unique_id=733253409]
+position = Vector2(92, 165)
+scale = Vector2(0.925037, 2.3261561)
+texture = SubResource("CompressedTexture2D_o5qli")
+
+[node name="ia" type="Area2D" parent="." unique_id=154413906]
+position = Vector2(1222, 305)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ia" unique_id=98652845]
+position = Vector2(93.5, 151.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Sprite2D" type="Sprite2D" parent="ia" unique_id=111798685]
+position = Vector2(92, 165)
+scale = Vector2(0.925037, 2.3261561)
+texture = SubResource("CompressedTexture2D_o5qli")
+
+[node name="robot" type="Area2D" parent="." unique_id=1934996941]
+position = Vector2(1741, 302)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="robot" unique_id=1306617231]
+position = Vector2(93.5, 151.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Sprite2D" type="Sprite2D" parent="robot" unique_id=964234263]
+position = Vector2(92, 165)
+scale = Vector2(0.925037, 2.3261561)
+texture = SubResource("CompressedTexture2D_o5qli")
+
+[node name="fin" type="Area2D" parent="." unique_id=564917320]
+position = Vector2(2257, 303)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fin" unique_id=406100255]
+position = Vector2(93.5, 151.5)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Sprite2D" type="Sprite2D" parent="fin" unique_id=882917384]
+position = Vector2(92, 165)
+scale = Vector2(0.925037, 2.3261561)
+texture = SubResource("CompressedTexture2D_o5qli")
+
+[node name="CharacterBody2D" parent="." unique_id=1065162934 instance=ExtResource("1_o5qli")]
+position = Vector2(94, 460)
+
+[node name="Popup" type="CanvasLayer" parent="." unique_id=1603332461]
+script = ExtResource("2_0wfyh")
+
+[node name="Panel" type="PanelContainer" parent="Popup" unique_id=676495607]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Popup/Panel" unique_id=1978244732]
+layout_mode = 2
+
+[node name="Titre" type="Label" parent="Popup/Panel/VBoxContainer" unique_id=296610912]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="Texte" type="Label" parent="Popup/Panel/VBoxContainer" unique_id=802792629]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[connection signal="body_entered" from="reseau" to="CharacterBody2D" method="_on_reseau_body_entered"]
+[connection signal="body_exited" from="reseau" to="CharacterBody2D" method="_on_reseau_body_exited"]
+[connection signal="body_entered" from="ia" to="CharacterBody2D" method="_on_ia_body_entered"]
+[connection signal="body_exited" from="ia" to="CharacterBody2D" method="_on_ia_body_exited"]
+[connection signal="body_entered" from="robot" to="CharacterBody2D" method="_on_robot_body_entered"]
+[connection signal="body_exited" from="robot" to="CharacterBody2D" method="_on_robot_body_exited"]
+[connection signal="body_entered" from="fin" to="CharacterBody2D" method="_on_fin_body_entered"]
+[connection signal="body_exited" from="fin" to="CharacterBody2D" method="_on_fin_body_exited"]
