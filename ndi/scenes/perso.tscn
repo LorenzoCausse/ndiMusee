@@ -1,3 +1,23 @@
 [gd_scene format=3 uid="uid://c3ax4ed0fb1ge"]
 
-[node name="perso" type="Node2D" unique_id=1879795324]
+[ext_resource type="Script" uid="uid://edaoqf52kqiu" path="res://scripts/perso.gd" id="1_qwrmm"]
+[ext_resource type="Texture2D" uid="uid://cf32537pyayt4" path="res://icon.svg" id="1_wsfnm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 45.0
+height = 124.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1065162934]
+script = ExtResource("1_qwrmm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=406756527]
+position = Vector2(-4.7683716e-07, 0)
+scale = Vector2(0.75000006, 1)
+texture = ExtResource("1_wsfnm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=626184747]
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1209752180]
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
